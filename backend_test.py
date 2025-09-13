@@ -12,8 +12,8 @@ from datetime import datetime, timedelta
 import os
 import sys
 
-# Get base URL from environment
-BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://cryptlink.preview.emergentagent.com')
+# Get base URL from environment - use localhost for testing
+BASE_URL = "http://localhost:3000"
 API_BASE = f"{BASE_URL}/api"
 
 class CryptLinkTester:
