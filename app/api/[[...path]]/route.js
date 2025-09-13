@@ -1,104 +1,265 @@
-import { MongoClient } from 'mongodb'
-import { v4 as uuidv4 } from 'uuid'
-import { NextResponse } from 'next/server'
+import { MongoClient } from 'mongodb';
+import { NextResponse } from 'next/server';
 
-// MongoDB connection
-let client
-let db
+let cachedClient = null;
+let cachedDb = null;
 
-async function connectToMongo() {
-  if (!client) {
-    client = new MongoClient(process.env.MONGO_URL)
-    await client.connect()
-    db = client.db(process.env.DB_NAME)
+async function connectToDatabase() {
+  if (cachedClient && cachedDb) {
+    return { client: cachedClient, db: cachedDb };
   }
-  return db
-}
-
-// Helper function to handle CORS
-function handleCORS(response) {
-  response.headers.set('Access-Control-Allow-Origin', process.env.CORS_ORIGINS || '*')
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  response.headers.set('Access-Control-Allow-Credentials', 'true')
-  return response
-}
-
-// OPTIONS handler for CORS
-export async function OPTIONS() {
-  return handleCORS(new NextResponse(null, { status: 200 }))
-}
-
-// Route handler function
-async function handleRoute(request, { params }) {
-  const { path = [] } = params
-  const route = `/${path.join('/')}`
-  const method = request.method
 
   try {
-    const db = await connectToMongo()
-
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/root' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-
-    // Status endpoints - POST /api/status
-    if (route === '/status' && method === 'POST') {
-      const body = await request.json()
-      
-      if (!body.client_name) {
-        return handleCORS(NextResponse.json(
-          { error: "client_name is required" }, 
-          { status: 400 }
-        ))
-      }
-
-      const statusObj = {
-        id: uuidv4(),
-        client_name: body.client_name,
-        timestamp: new Date()
-      }
-
-      await db.collection('status_checks').insertOne(statusObj)
-      return handleCORS(NextResponse.json(statusObj))
-    }
-
-    // Status endpoints - GET /api/status
-    if (route === '/status' && method === 'GET') {
-      const statusChecks = await db.collection('status_checks')
-        .find({})
-        .limit(1000)
-        .toArray()
-
-      // Remove MongoDB's _id field from response
-      const cleanedStatusChecks = statusChecks.map(({ _id, ...rest }) => rest)
-      
-      return handleCORS(NextResponse.json(cleanedStatusChecks))
-    }
-
-    // Route not found
-    return handleCORS(NextResponse.json(
-      { error: `Route ${route} not found` }, 
-      { status: 404 }
-    ))
-
+    const client = new MongoClient(process.env.MONGO_URL);
+    await client.connect();
+    const db = client.db('cryptlink');
+    
+    cachedClient = client;
+    cachedDb = db;
+    
+    return { client, db };
   } catch (error) {
-    console.error('API Error:', error)
-    return handleCORS(NextResponse.json(
-      { error: "Internal server error" }, 
-      { status: 500 }
-    ))
+    console.error('Database connection error:', error);
+    throw error;
   }
 }
 
-// Export all HTTP methods
-export const GET = handleRoute
-export const POST = handleRoute
-export const PUT = handleRoute
-export const DELETE = handleRoute
-export const PATCH = handleRoute
+// CORS headers
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 200, headers: corsHeaders });
+}
+
+export async function POST(request, { params }) {
+  try {
+    const { path } = params;
+    const endpoint = path ? path.join('/') : '';
+    const body = await request.json();
+    const { db } = await connectToDatabase();
+
+    switch (endpoint) {
+      case 'shares':
+        return await createShare(db, body);
+      case 'items':
+        return await createItem(db, body);
+      default:
+        return NextResponse.json({ error: 'Endpoint not found' }, { status: 404, headers: corsHeaders });
+    }
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500, headers: corsHeaders });
+  }
+}
+
+export async function GET(request, { params }) {
+  try {
+    const { path } = params;
+    const endpoint = path ? path.join('/') : '';
+    const { searchParams } = new URL(request.url);
+    const { db } = await connectToDatabase();
+
+    switch (endpoint) {
+      case 'shares':
+        const shareId = searchParams.get('id');
+        return await getShare(db, shareId);
+      case 'items':
+        const linkId = searchParams.get('linkId');
+        return await getItems(db, linkId);
+      default:
+        return NextResponse.json({ error: 'Endpoint not found' }, { status: 404, headers: corsHeaders });
+    }
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500, headers: corsHeaders });
+  }
+}
+
+export async function PUT(request, { params }) {
+  try {
+    const { path } = params;
+    const endpoint = path ? path.join('/') : '';
+    const body = await request.json();
+    const { db } = await connectToDatabase();
+
+    switch (endpoint) {
+      case 'items':
+        return await updateItem(db, body);
+      default:
+        return NextResponse.json({ error: 'Endpoint not found' }, { status: 404, headers: corsHeaders });
+    }
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500, headers: corsHeaders });
+  }
+}
+
+export async function DELETE(request, { params }) {
+  try {
+    const { path } = params;
+    const endpoint = path ? path.join('/') : '';
+    const { searchParams } = new URL(request.url);
+    const { db } = await connectToDatabase();
+
+    switch (endpoint) {
+      case 'items':
+        const itemId = searchParams.get('id');
+        return await deleteItem(db, itemId);
+      default:
+        return NextResponse.json({ error: 'Endpoint not found' }, { status: 404, headers: corsHeaders });
+    }
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500, headers: corsHeaders });
+  }
+}
+
+// Database operations
+async function createShare(db, data) {
+  const { linkId, salt, hasPassword, expiresAt, customSlug } = data;
+  
+  const shareData = {
+    linkId,
+    salt: Array.from(salt), // Convert Uint8Array to regular array for storage
+    hasPassword,
+    expiresAt: new Date(expiresAt),
+    customSlug,
+    createdAt: new Date(),
+    itemCount: 0
+  };
+
+  // Check if custom slug exists
+  if (customSlug) {
+    const existing = await db.collection('shares').findOne({ customSlug });
+    if (existing) {
+      return NextResponse.json({ error: 'Custom link already exists' }, { status: 400, headers: corsHeaders });
+    }
+  }
+
+  await db.collection('shares').insertOne(shareData);
+  
+  return NextResponse.json({ 
+    success: true, 
+    linkId,
+    shareUrl: customSlug ? `/s/${customSlug}` : `/s/${linkId}`
+  }, { headers: corsHeaders });
+}
+
+async function getShare(db, shareId) {
+  let share;
+  
+  // Try to find by linkId first, then by customSlug
+  share = await db.collection('shares').findOne({ linkId: shareId });
+  if (!share) {
+    share = await db.collection('shares').findOne({ customSlug: shareId });
+  }
+  
+  if (!share) {
+    return NextResponse.json({ error: 'Share not found' }, { status: 404, headers: corsHeaders });
+  }
+
+  // Check if expired
+  if (share.expiresAt && new Date() > share.expiresAt) {
+    return NextResponse.json({ error: 'Share has expired' }, { status: 410, headers: corsHeaders });
+  }
+
+  return NextResponse.json({ 
+    linkId: share.linkId,
+    salt: new Uint8Array(share.salt),
+    hasPassword: share.hasPassword,
+    expiresAt: share.expiresAt,
+    itemCount: share.itemCount
+  }, { headers: corsHeaders });
+}
+
+async function createItem(db, data) {
+  const { linkId, itemId, encryptedData, iv, type, filename, size } = data;
+  
+  const itemData = {
+    itemId,
+    linkId,
+    encryptedData,
+    iv: Array.from(iv),
+    type,
+    filename,
+    size,
+    createdAt: new Date(),
+    updatedAt: new Date()
+  };
+
+  await db.collection('items').insertOne(itemData);
+  
+  // Update item count in share
+  await db.collection('shares').updateOne(
+    { linkId },
+    { $inc: { itemCount: 1 } }
+  );
+
+  return NextResponse.json({ success: true, itemId }, { headers: corsHeaders });
+}
+
+async function getItems(db, linkId) {
+  const items = await db.collection('items').find({ linkId }).toArray();
+  
+  const responseItems = items.map(item => ({
+    itemId: item.itemId,
+    encryptedData: item.encryptedData,
+    iv: new Uint8Array(item.iv),
+    type: item.type,
+    filename: item.filename,
+    size: item.size,
+    createdAt: item.createdAt,
+    updatedAt: item.updatedAt
+  }));
+
+  return NextResponse.json({ items: responseItems }, { headers: corsHeaders });
+}
+
+async function updateItem(db, data) {
+  const { itemId, encryptedData, iv } = data;
+  
+  await db.collection('items').updateOne(
+    { itemId },
+    { 
+      $set: { 
+        encryptedData,
+        iv: Array.from(iv),
+        updatedAt: new Date()
+      }
+    }
+  );
+
+  return NextResponse.json({ success: true }, { headers: corsHeaders });
+}
+
+async function deleteItem(db, itemId) {
+  const result = await db.collection('items').deleteOne({ itemId });
+  
+  if (result.deletedCount === 0) {
+    return NextResponse.json({ error: 'Item not found' }, { status: 404, headers: corsHeaders });
+  }
+
+  return NextResponse.json({ success: true }, { headers: corsHeaders });
+}
+
+// Cleanup expired shares (run periodically)
+export async function cleanupExpired(db) {
+  const now = new Date();
+  
+  // Find expired shares
+  const expiredShares = await db.collection('shares').find({
+    expiresAt: { $lt: now }
+  }).toArray();
+
+  // Delete items for expired shares
+  for (const share of expiredShares) {
+    await db.collection('items').deleteMany({ linkId: share.linkId });
+  }
+
+  // Delete expired shares
+  await db.collection('shares').deleteMany({ expiresAt: { $lt: now } });
+}
