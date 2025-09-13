@@ -183,7 +183,7 @@ async function createItem(db, data) {
   const { linkId, itemId, encryptedData, iv, type, filename, size } = data;
   
   // Ensure IV is properly formatted as array
-  const ivArray = Array.isArray(iv) ? iv : Array.from(iv || []);
+  const ivArray = Array.isArray(iv) ? iv : (iv ? Array.from(iv) : []);
   
   const itemData = {
     itemId,
