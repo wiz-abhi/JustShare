@@ -286,33 +286,42 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black relative overflow-hidden">
+      {/* Animated background texture */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-emerald-900/20 via-transparent to-amber-900/20"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-radial from-emerald-500/10 to-transparent rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-radial from-amber-500/10 to-transparent rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-px h-full bg-gradient-to-b from-transparent via-amber-500/20 to-transparent"></div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="p-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl">
-              <Shield className="w-8 h-8 text-white" />
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="p-4 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl shadow-2xl border border-emerald-400/30 backdrop-blur-sm">
+              <Shield className="w-10 h-10 text-white drop-shadow-lg" />
             </div>
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+            <h1 className="text-6xl font-black bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 bg-clip-text text-transparent drop-shadow-2xl">
               CryptLink
             </h1>
           </div>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Military-grade encryption meets elegant design. Share files and messages with absolute privacy and zero-knowledge security.
+          <p className="text-2xl text-gray-100 max-w-4xl mx-auto leading-relaxed font-light">
+            Military-grade encryption meets cutting-edge design. Share files and messages with absolute privacy and zero-knowledge security.
           </p>
-          <div className="flex items-center justify-center gap-6 mt-6 text-sm text-gray-400">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-yellow-400" />
-              <span>Lightning Fast</span>
+          <div className="flex items-center justify-center gap-8 mt-8 text-sm">
+            <div className="flex items-center gap-3 px-4 py-2 bg-black/40 rounded-full border border-amber-500/30 backdrop-blur-sm">
+              <Zap className="w-5 h-5 text-amber-400" />
+              <span className="text-amber-200 font-medium">Lightning Fast</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-green-400" />
-              <span>End-to-End Encrypted</span>
+            <div className="flex items-center gap-3 px-4 py-2 bg-black/40 rounded-full border border-emerald-500/30 backdrop-blur-sm">
+              <Shield className="w-5 h-5 text-emerald-400" />
+              <span className="text-emerald-200 font-medium">End-to-End Encrypted</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Globe className="w-4 h-4 text-blue-400" />
-              <span>Zero Knowledge</span>
+            <div className="flex items-center gap-3 px-4 py-2 bg-black/40 rounded-full border border-teal-500/30 backdrop-blur-sm">
+              <Globe className="w-5 h-5 text-teal-400" />
+              <span className="text-teal-200 font-medium">Zero Knowledge</span>
             </div>
           </div>
         </div>
@@ -320,30 +329,30 @@ export default function App() {
         {/* Navigation */}
         {currentView !== 'access' && (
           <div className="flex justify-center mb-12">
-            <div className="flex bg-gray-800/50 rounded-2xl p-1 shadow-2xl border border-gray-700">
+            <div className="flex bg-black/60 rounded-3xl p-2 shadow-2xl border border-gray-700/50 backdrop-blur-lg">
               <Button
                 variant={currentView === 'create' ? 'default' : 'ghost'}
                 onClick={() => setCurrentView('create')}
-                className={`rounded-xl transition-all duration-300 ${
+                className={`rounded-2xl px-8 py-3 font-semibold transition-all duration-500 ${
                   currentView === 'create' 
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg' 
-                    : 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                    ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-xl shadow-emerald-500/25 border border-emerald-400/30' 
+                    : 'text-gray-300 hover:text-white hover:bg-gray-800/50 border border-transparent hover:border-gray-600/30'
                 }`}
               >
-                <Plus className="w-4 h-4 mr-2" />
+                <Plus className="w-5 h-5 mr-2" />
                 Create Share
               </Button>
               <Button
                 variant={currentView === 'share' ? 'default' : 'ghost'}
                 onClick={() => setCurrentView('share')}
-                className={`rounded-xl transition-all duration-300 ${
+                className={`rounded-2xl px-8 py-3 font-semibold transition-all duration-500 ${
                   currentView === 'share' 
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg' 
-                    : 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-xl shadow-amber-500/25 border border-amber-400/30' 
+                    : 'text-gray-300 hover:text-white hover:bg-gray-800/50 border border-transparent hover:border-gray-600/30'
                 }`}
                 disabled={!shareUrl}
               >
-                <Share2 className="w-4 h-4 mr-2" />
+                <Share2 className="w-5 h-5 mr-2" />
                 Share Link
               </Button>
             </div>
@@ -353,61 +362,61 @@ export default function App() {
         {/* Create Share View */}
         {currentView === 'create' && (
           <div className="max-w-6xl mx-auto">
-            <Card className="bg-gray-800/30 border-gray-700 shadow-2xl backdrop-blur-sm">
-              <CardHeader className="border-b border-gray-700">
-                <CardTitle className="flex items-center gap-3 text-2xl">
-                  <Upload className="w-6 h-6 text-purple-400" />
+            <Card className="bg-black/60 border border-gray-700/50 shadow-2xl backdrop-blur-xl">
+              <CardHeader className="border-b border-gray-700/50 bg-gradient-to-r from-black/40 to-gray-900/40">
+                <CardTitle className="flex items-center gap-4 text-3xl font-bold text-gray-100">
+                  <Upload className="w-8 h-8 text-emerald-400" />
                   Create Secure Share
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-8 space-y-8">
+              <CardContent className="p-10 space-y-10">
                 {/* Custom URL - Topmost */}
                 <div>
-                  <label className="block text-sm font-medium mb-3 text-gray-300">
-                    <Globe className="w-4 h-4 inline mr-2" />
+                  <label className="block text-lg font-semibold mb-4 text-gray-200">
+                    <Globe className="w-6 h-6 inline mr-3 text-emerald-400" />
                     Custom Link
                   </label>
-                  <div className="flex items-center bg-gray-900/50 rounded-xl border border-gray-600 focus-within:border-purple-400 transition-colors">
-                    <span className="px-4 py-3 text-gray-400 border-r border-gray-600 bg-gray-800/50 rounded-l-xl">
+                  <div className="flex items-center bg-black/80 rounded-2xl border-2 border-gray-600/50 focus-within:border-emerald-400/50 transition-all duration-300 shadow-inner">
+                    <span className="px-6 py-4 text-gray-300 border-r border-gray-600/50 bg-gradient-to-r from-gray-900/80 to-black/80 rounded-l-2xl font-mono">
                       {baseDomain.replace('https://', '').replace('http://', '')}/s/
                     </span>
                     <Input
                       placeholder="your-custom-link"
                       value={customSlug}
                       onChange={(e) => setCustomSlug(e.target.value.replace(/[^a-zA-Z0-9-]/g, ''))}
-                      className="border-0 bg-transparent text-white placeholder-gray-500 focus-visible:ring-0 rounded-l-none"
+                      className="border-0 bg-transparent text-white placeholder-gray-400 focus-visible:ring-0 rounded-l-none text-lg font-mono"
                     />
                   </div>
-                  <p className="text-xs text-gray-500 mt-2">Create a memorable link that expires after the set time</p>
+                  <p className="text-sm text-gray-400 mt-3 ml-1">Create a memorable link that auto-deletes after the set time</p>
                 </div>
 
                 {/* Split Layout: Text (Left) + Files (Right) */}
-                <div className="grid lg:grid-cols-2 gap-8">
+                <div className="grid lg:grid-cols-2 gap-10">
                   {/* Left: Text Content */}
-                  <div className="space-y-4">
-                    <label className="block text-sm font-medium text-gray-300">
-                      <FileText className="w-4 h-4 inline mr-2" />
+                  <div className="space-y-5">
+                    <label className="block text-lg font-semibold text-gray-200">
+                      <FileText className="w-6 h-6 inline mr-3 text-teal-400" />
                       Text Message
                     </label>
                     <Textarea
                       placeholder="Enter your secure message here..."
                       value={textContent}
                       onChange={(e) => setTextContent(e.target.value)}
-                      rows={8}
-                      className="resize-none bg-gray-900/50 border-gray-600 text-white placeholder-gray-500 focus:border-purple-400 transition-colors"
+                      rows={10}
+                      className="resize-none bg-black/80 border-2 border-gray-600/50 text-white placeholder-gray-400 focus:border-teal-400/50 transition-all duration-300 rounded-2xl text-lg shadow-inner"
                     />
-                    <div className="text-xs text-gray-500">
-                      Message will be encrypted before sending to server
+                    <div className="text-sm text-gray-400 bg-black/40 p-3 rounded-xl border border-gray-700/30">
+                      🔒 Message will be encrypted using AES-256 before sending to server
                     </div>
                   </div>
 
                   {/* Right: File Upload */}
-                  <div className="space-y-4">
-                    <label className="block text-sm font-medium text-gray-300">
-                      <Upload className="w-4 h-4 inline mr-2" />
+                  <div className="space-y-5">
+                    <label className="block text-lg font-semibold text-gray-200">
+                      <Upload className="w-6 h-6 inline mr-3 text-amber-400" />
                       Files (Max 5MB each)
                     </label>
-                    <div className="border-2 border-dashed border-gray-600 rounded-xl p-8 text-center hover:border-purple-400 transition-colors bg-gray-900/20">
+                    <div className="border-3 border-dashed border-gray-600/50 rounded-2xl p-10 text-center hover:border-amber-400/50 transition-all duration-300 bg-gradient-to-br from-black/40 to-gray-900/40 backdrop-blur-sm">
                       <input
                         type="file"
                         multiple
@@ -416,33 +425,33 @@ export default function App() {
                         id="file-upload"
                       />
                       <label htmlFor="file-upload" className="cursor-pointer">
-                        <div className="p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl w-fit mx-auto mb-4">
-                          <Upload className="w-12 h-12 text-purple-400" />
+                        <div className="p-6 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-3xl w-fit mx-auto mb-6 border border-amber-400/30">
+                          <Upload className="w-16 h-16 text-amber-400" />
                         </div>
-                        <p className="text-lg font-medium text-gray-200 mb-2">Drop files here or click to browse</p>
-                        <p className="text-sm text-gray-500">Supports all file types, encrypted before upload</p>
+                        <p className="text-xl font-semibold text-gray-100 mb-3">Drop files here or click to browse</p>
+                        <p className="text-gray-400">Supports all file types • Military-grade encryption</p>
                       </label>
                     </div>
                     
                     {files.length > 0 && (
-                      <div className="space-y-3 max-h-64 overflow-y-auto">
-                        <p className="text-sm font-medium text-gray-300">Selected Files:</p>
+                      <div className="space-y-4 max-h-80 overflow-y-auto custom-scrollbar">
+                        <p className="text-lg font-semibold text-gray-200">Selected Files:</p>
                         {files.map((file, index) => (
-                          <div key={index} className="flex items-center gap-3 p-4 bg-gray-900/50 rounded-lg border border-gray-700">
-                            <div className="p-2 bg-blue-500/20 rounded-lg">
-                              <FileText className="w-4 h-4 text-blue-400" />
+                          <div key={index} className="flex items-center gap-4 p-5 bg-black/80 rounded-2xl border border-gray-700/50 backdrop-blur-sm hover:border-gray-600/50 transition-all duration-300">
+                            <div className="p-3 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl border border-blue-400/30">
+                              <FileText className="w-6 h-6 text-blue-400" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-medium text-gray-200 truncate">{file.name}</p>
-                              <p className="text-xs text-gray-500">{formatFileSize(file.size)}</p>
+                              <p className="text-lg font-medium text-gray-100 truncate">{file.name}</p>
+                              <p className="text-sm text-gray-400">{formatFileSize(file.size)}</p>
                             </div>
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => removeFile(index)}
-                              className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                              className="text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-xl"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-5 h-5" />
                             </Button>
                           </div>
                         ))}
@@ -452,10 +461,10 @@ export default function App() {
                 </div>
 
                 {/* Options Row */}
-                <div className="grid md:grid-cols-2 gap-6 pt-6 border-t border-gray-700">
+                <div className="grid md:grid-cols-2 gap-8 pt-8 border-t border-gray-700/50">
                   <div>
-                    <label className="block text-sm font-medium mb-3 text-gray-300">
-                      <Lock className="w-4 h-4 inline mr-2" />
+                    <label className="block text-lg font-semibold mb-4 text-gray-200">
+                      <Lock className="w-6 h-6 inline mr-3 text-cyan-400" />
                       Password Protection (Optional)
                     </label>
                     <Input
@@ -463,13 +472,13 @@ export default function App() {
                       placeholder="Leave empty for link-only access"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="bg-gray-900/50 border-gray-600 text-white placeholder-gray-500 focus:border-purple-400"
+                      className="h-14 text-lg bg-black/80 border-2 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-400/50 rounded-2xl shadow-inner"
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium mb-3 text-gray-300">
-                      <Clock className="w-4 h-4 inline mr-2" />
+                    <label className="block text-lg font-semibold mb-4 text-gray-200">
+                      <Clock className="w-6 h-6 inline mr-3 text-orange-400" />
                       Auto-Delete After (Hours)
                     </label>
                     <Input
@@ -478,19 +487,19 @@ export default function App() {
                       max="168"
                       value={ttlHours}
                       onChange={(e) => setTtlHours(parseInt(e.target.value) || 12)}
-                      className="bg-gray-900/50 border-gray-600 text-white focus:border-purple-400"
+                      className="h-14 text-lg bg-black/80 border-2 border-gray-600/50 text-white focus:border-orange-400/50 rounded-2xl shadow-inner"
                     />
                   </div>
                 </div>
 
                 {/* Progress */}
                 {isCreating && (
-                  <div className="space-y-3 p-6 bg-gray-900/50 rounded-xl border border-gray-600">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-300">Creating secure share...</span>
-                      <span className="text-purple-400 font-medium">{Math.round(uploadProgress)}%</span>
+                  <div className="space-y-4 p-8 bg-gradient-to-r from-black/60 to-gray-900/60 rounded-2xl border border-gray-600/50 backdrop-blur-sm">
+                    <div className="flex justify-between text-lg">
+                      <span className="text-gray-200 font-medium">Creating secure share...</span>
+                      <span className="text-emerald-400 font-bold">{Math.round(uploadProgress)}%</span>
                     </div>
-                    <Progress value={uploadProgress} className="h-3 bg-gray-700" />
+                    <Progress value={uploadProgress} className="h-4 bg-gray-800 rounded-full" />
                   </div>
                 )}
 
@@ -498,17 +507,17 @@ export default function App() {
                 <Button
                   onClick={createShare}
                   disabled={isCreating || (files.length === 0 && !textContent.trim())}
-                  className="w-full h-14 text-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-xl shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full h-16 text-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-600 text-white font-bold rounded-2xl shadow-2xl shadow-emerald-500/25 border border-emerald-400/30 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed backdrop-blur-sm"
                   size="lg"
                 >
                   {isCreating ? (
-                    <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>
                       Creating Encrypted Share...
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-5 h-5" />
+                    <div className="flex items-center gap-3">
+                      <Shield className="w-6 h-6" />
                       Create Secure Share
                     </div>
                   )}
@@ -520,46 +529,46 @@ export default function App() {
 
         {/* Share Link View */}
         {currentView === 'share' && shareUrl && (
-          <div className="max-w-3xl mx-auto">
-            <Card className="bg-gray-800/30 border-gray-700 shadow-2xl backdrop-blur-sm">
-              <CardHeader className="text-center border-b border-gray-700">
-                <div className="p-4 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-2xl w-fit mx-auto mb-4">
-                  <Shield className="w-12 h-12 text-green-400" />
+          <div className="max-w-4xl mx-auto">
+            <Card className="bg-black/60 border border-gray-700/50 shadow-2xl backdrop-blur-xl">
+              <CardHeader className="text-center border-b border-gray-700/50 bg-gradient-to-r from-black/40 to-gray-900/40">
+                <div className="p-6 bg-gradient-to-br from-emerald-500/20 to-green-500/20 rounded-3xl w-fit mx-auto mb-6 border border-emerald-400/30">
+                  <Shield className="w-16 h-16 text-emerald-400" />
                 </div>
-                <CardTitle className="text-3xl text-green-400 mb-2">Share Created Successfully!</CardTitle>
-                <p className="text-gray-400">Your encrypted share is ready to use</p>
+                <CardTitle className="text-4xl text-emerald-400 mb-3 font-black">Share Created Successfully!</CardTitle>
+                <p className="text-xl text-gray-300">Your encrypted share is ready to use</p>
               </CardHeader>
-              <CardContent className="p-8 space-y-8">
-                <div className="p-6 bg-gradient-to-r from-green-500/10 to-emerald-500/10 rounded-xl border border-green-500/30">
-                  <p className="text-sm text-green-400 mb-3 font-medium">Your secure share link:</p>
-                  <div className="flex items-center gap-3 p-4 bg-gray-900/50 rounded-lg border border-gray-600">
-                    <code className="flex-1 text-sm text-gray-200 break-all">{shareUrl}</code>
+              <CardContent className="p-10 space-y-10">
+                <div className="p-8 bg-gradient-to-r from-emerald-500/10 via-green-500/10 to-teal-500/10 rounded-2xl border-2 border-emerald-500/30 backdrop-blur-sm">
+                  <p className="text-lg text-emerald-300 mb-4 font-semibold">Your secure share link:</p>
+                  <div className="flex items-center gap-4 p-5 bg-black/80 rounded-2xl border border-gray-600/50 shadow-inner">
+                    <code className="flex-1 text-lg text-gray-100 break-all font-mono">{shareUrl}</code>
                     <Button 
-                      size="sm" 
+                      size="lg" 
                       onClick={() => copyToClipboard(shareUrl)}
-                      className="bg-green-500/20 hover:bg-green-500/30 text-green-400 border-green-500/30"
+                      className="bg-gradient-to-r from-emerald-500/20 to-green-500/20 hover:from-emerald-500/30 hover:to-green-500/30 text-emerald-300 border-2 border-emerald-500/30 rounded-xl backdrop-blur-sm"
                     >
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-5 h-5" />
                     </Button>
                   </div>
                 </div>
                 
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="flex items-center gap-3 p-4 bg-gray-900/30 rounded-lg">
-                    <Shield className="w-5 h-5 text-blue-400" />
-                    <span className="text-gray-300">End-to-end encrypted</span>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="flex items-center gap-4 p-6 bg-black/40 rounded-2xl border border-blue-500/30 backdrop-blur-sm">
+                    <Shield className="w-8 h-8 text-blue-400" />
+                    <span className="text-gray-200 text-lg font-medium">End-to-end encrypted</span>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-gray-900/30 rounded-lg">
-                    <Zap className="w-5 h-5 text-yellow-400" />
-                    <span className="text-gray-300">Zero-knowledge server</span>
+                  <div className="flex items-center gap-4 p-6 bg-black/40 rounded-2xl border border-amber-500/30 backdrop-blur-sm">
+                    <Zap className="w-8 h-8 text-amber-400" />
+                    <span className="text-gray-200 text-lg font-medium">Zero-knowledge server</span>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-gray-900/30 rounded-lg">
-                    <Share2 className="w-5 h-5 text-purple-400" />
-                    <span className="text-gray-300">Two-way sharing enabled</span>
+                  <div className="flex items-center gap-4 p-6 bg-black/40 rounded-2xl border border-purple-500/30 backdrop-blur-sm">
+                    <Share2 className="w-8 h-8 text-purple-400" />
+                    <span className="text-gray-200 text-lg font-medium">Two-way sharing enabled</span>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-gray-900/30 rounded-lg">
-                    <Clock className="w-5 h-5 text-red-400" />
-                    <span className="text-gray-300">Auto-deletes in {ttlHours}h</span>
+                  <div className="flex items-center gap-4 p-6 bg-black/40 rounded-2xl border border-red-500/30 backdrop-blur-sm">
+                    <Clock className="w-8 h-8 text-red-400" />
+                    <span className="text-gray-200 text-lg font-medium">Auto-deletes in {ttlHours}h</span>
                   </div>
                 </div>
 
@@ -572,7 +581,7 @@ export default function App() {
                     setShareUrl('')
                     setCurrentView('create')
                   }}
-                  className="w-full h-12 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-xl"
+                  className="w-full h-14 text-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 text-white font-bold rounded-2xl shadow-2xl shadow-amber-500/25 border border-amber-400/30 backdrop-blur-sm"
                 >
                   Create Another Share
                 </Button>
@@ -583,44 +592,44 @@ export default function App() {
 
         {/* Access Share View */}
         {currentView === 'access' && (
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             {!shareData ? (
-              <Card className="bg-gray-800/30 border-gray-700 shadow-2xl backdrop-blur-sm">
-                <CardContent className="p-12 text-center">
+              <Card className="bg-black/60 border border-gray-700/50 shadow-2xl backdrop-blur-xl">
+                <CardContent className="p-16 text-center">
                   {isLoading ? (
                     <div>
-                      <div className="w-16 h-16 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin mx-auto mb-6"></div>
-                      <p className="text-xl text-gray-300">Loading encrypted share...</p>
+                      <div className="w-20 h-20 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin mx-auto mb-8"></div>
+                      <p className="text-2xl text-gray-200 font-semibold">Loading encrypted share...</p>
                     </div>
                   ) : (
-                    <p className="text-xl text-gray-300">Initializing...</p>
+                    <p className="text-2xl text-gray-200">Initializing...</p>
                   )}
                 </CardContent>
               </Card>
             ) : (
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {shareData.hasPassword && !sessionKey && (
-                  <Card className="bg-gray-800/30 border-gray-700 shadow-2xl backdrop-blur-sm">
-                    <CardHeader className="text-center">
-                      <div className="p-4 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-2xl w-fit mx-auto mb-4">
-                        <Lock className="w-12 h-12 text-yellow-400" />
+                  <Card className="bg-black/60 border border-gray-700/50 shadow-2xl backdrop-blur-xl">
+                    <CardHeader className="text-center bg-gradient-to-r from-black/40 to-gray-900/40">
+                      <div className="p-6 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-3xl w-fit mx-auto mb-6 border border-amber-400/30">
+                        <Lock className="w-16 h-16 text-amber-400" />
                       </div>
-                      <CardTitle className="text-2xl text-yellow-400">Password Required</CardTitle>
-                      <p className="text-gray-400">This share is protected with a password</p>
+                      <CardTitle className="text-3xl text-amber-400 font-black">Password Required</CardTitle>
+                      <p className="text-xl text-gray-300">This share is protected with a password</p>
                     </CardHeader>
-                    <CardContent className="p-8 space-y-6">
+                    <CardContent className="p-10 space-y-8">
                       <Input
                         type="password"
                         placeholder="Enter password to decrypt"
                         value={accessPassword}
                         onChange={(e) => setAccessPassword(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && accessShare()}
-                        className="h-12 text-lg bg-gray-900/50 border-gray-600 text-white placeholder-gray-500 focus:border-yellow-400"
+                        className="h-16 text-xl bg-black/80 border-2 border-gray-600/50 text-white placeholder-gray-400 focus:border-amber-400/50 rounded-2xl shadow-inner"
                       />
                       <Button 
                         onClick={accessShare} 
                         disabled={isLoading} 
-                        className="w-full h-12 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-semibold rounded-xl"
+                        className="w-full h-16 text-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 hover:from-amber-600 hover:via-yellow-600 hover:to-orange-600 text-white font-bold rounded-2xl shadow-2xl shadow-amber-500/25 border border-amber-400/30 backdrop-blur-sm"
                       >
                         {isLoading ? 'Decrypting...' : 'Access Share'}
                       </Button>
@@ -629,65 +638,65 @@ export default function App() {
                 )}
 
                 {sessionKey && (
-                  <Card className="bg-gray-800/30 border-gray-700 shadow-2xl backdrop-blur-sm">
-                    <CardHeader className="border-b border-gray-700">
+                  <Card className="bg-black/60 border border-gray-700/50 shadow-2xl backdrop-blur-xl">
+                    <CardHeader className="border-b border-gray-700/50 bg-gradient-to-r from-black/40 to-gray-900/40">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="flex items-center gap-3 text-2xl">
-                          <FileText className="w-6 h-6 text-purple-400" />
+                        <CardTitle className="flex items-center gap-4 text-3xl font-bold text-gray-100">
+                          <FileText className="w-8 h-8 text-teal-400" />
                           Shared Items ({items.length})
                         </CardTitle>
-                        <Badge variant="outline" className="border-purple-400 text-purple-400">
+                        <Badge variant="outline" className="border-2 border-teal-400/50 text-teal-300 text-lg px-4 py-2 bg-black/40 backdrop-blur-sm">
                           {shareData.expiresAt ? `Expires ${new Date(shareData.expiresAt).toLocaleDateString()}` : 'No expiration'}
                         </Badge>
                       </div>
                     </CardHeader>
-                    <CardContent className="p-8 space-y-6">
+                    <CardContent className="p-10 space-y-8">
                       {items.length === 0 ? (
-                        <div className="text-center py-12">
-                          <div className="p-6 bg-gray-700/30 rounded-2xl w-fit mx-auto mb-6">
-                            <FileText className="w-16 h-16 text-gray-500" />
+                        <div className="text-center py-16">
+                          <div className="p-8 bg-gray-700/20 rounded-3xl w-fit mx-auto mb-8 border border-gray-600/30">
+                            <FileText className="w-20 h-20 text-gray-500" />
                           </div>
-                          <p className="text-xl text-gray-400 mb-2">No items in this share yet</p>
-                          <p className="text-gray-500">Use the form below to add content</p>
+                          <p className="text-2xl text-gray-300 mb-3 font-semibold">No items in this share yet</p>
+                          <p className="text-gray-500 text-lg">Use the form below to add content</p>
                         </div>
                       ) : (
-                        <div className="space-y-4">
+                        <div className="space-y-6">
                           {items.map((item) => (
-                            <div key={item.itemId} className="p-6 bg-gray-900/30 rounded-xl border border-gray-700 hover:border-gray-600 transition-colors">
+                            <div key={item.itemId} className="p-8 bg-black/40 rounded-2xl border border-gray-700/50 hover:border-gray-600/50 transition-all duration-300 backdrop-blur-sm">
                               <div className="flex items-start justify-between">
-                                <div className="flex items-start gap-4 flex-1">
-                                  <div className="p-3 bg-blue-500/20 rounded-xl">
-                                    <FileText className="w-6 h-6 text-blue-400" />
+                                <div className="flex items-start gap-6 flex-1">
+                                  <div className="p-4 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl border border-blue-400/30">
+                                    <FileText className="w-8 h-8 text-blue-400" />
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <h3 className="font-semibold text-gray-200 mb-1">{item.filename}</h3>
-                                    <p className="text-sm text-gray-400 mb-3">
+                                    <h3 className="text-xl font-bold text-gray-100 mb-2">{item.filename}</h3>
+                                    <p className="text-gray-400 mb-4 text-lg">
                                       {formatFileSize(item.size)} • {new Date(item.createdAt).toLocaleDateString()}
                                     </p>
                                     {item.type === 'text' && (
-                                      <div className="p-4 bg-gray-800/50 rounded-lg border border-gray-600 mt-3">
-                                        <p className="text-gray-200 whitespace-pre-wrap">{item.content}</p>
+                                      <div className="p-6 bg-black/60 rounded-2xl border border-gray-600/50 mt-4 backdrop-blur-sm">
+                                        <p className="text-gray-100 whitespace-pre-wrap text-lg leading-relaxed">{item.content}</p>
                                       </div>
                                     )}
                                   </div>
                                 </div>
-                                <div className="flex items-center gap-2 ml-4">
+                                <div className="flex items-center gap-3 ml-6">
                                   {item.type === 'file' && (
                                     <Button 
-                                      size="sm" 
+                                      size="lg" 
                                       onClick={() => downloadFile(item)}
-                                      className="bg-green-500/20 hover:bg-green-500/30 text-green-400"
+                                      className="bg-gradient-to-r from-emerald-500/20 to-green-500/20 hover:from-emerald-500/30 hover:to-green-500/30 text-emerald-300 border-2 border-emerald-500/30 rounded-xl backdrop-blur-sm"
                                     >
-                                      <Download className="w-4 h-4" />
+                                      <Download className="w-5 h-5" />
                                     </Button>
                                   )}
                                   <Button 
-                                    size="sm" 
+                                    size="lg" 
                                     variant="destructive" 
                                     onClick={() => deleteItem(item.itemId)}
-                                    className="bg-red-500/20 hover:bg-red-500/30 text-red-400 border-red-500/30"
+                                    className="bg-gradient-to-r from-red-500/20 to-rose-500/20 hover:from-red-500/30 hover:to-rose-500/30 text-red-300 border-2 border-red-500/30 rounded-xl backdrop-blur-sm"
                                   >
-                                    <Trash2 className="w-4 h-4" />
+                                    <Trash2 className="w-5 h-5" />
                                   </Button>
                                 </div>
                               </div>
@@ -697,16 +706,16 @@ export default function App() {
                       )}
 
                       {/* Quick Add Section */}
-                      <div className="border-t border-gray-700 pt-6">
-                        <h3 className="font-semibold text-gray-200 mb-4 flex items-center gap-2">
-                          <Plus className="w-5 h-5 text-purple-400" />
+                      <div className="border-t-2 border-gray-700/50 pt-8">
+                        <h3 className="text-2xl font-bold text-gray-100 mb-6 flex items-center gap-3">
+                          <Plus className="w-7 h-7 text-emerald-400" />
                           Add to this share
                         </h3>
-                        <div className="grid md:grid-cols-2 gap-4">
+                        <div className="grid md:grid-cols-2 gap-6">
                           <div className="relative">
                             <Input
                               placeholder="Type a quick message and press Enter"
-                              className="h-12 bg-gray-900/50 border-gray-600 text-white placeholder-gray-500 focus:border-purple-400 pr-12"
+                              className="h-16 text-lg bg-black/80 border-2 border-gray-600/50 text-white placeholder-gray-400 focus:border-teal-400/50 pr-16 rounded-2xl shadow-inner"
                               onKeyPress={async (e) => {
                                 if (e.key === 'Enter' && e.target.value.trim()) {
                                   const encrypted = await crypto.encrypt(e.target.value, sessionKey)
@@ -728,7 +737,7 @@ export default function App() {
                                 }
                               }}
                             />
-                            <FileText className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500" />
+                            <FileText className="absolute right-6 top-1/2 transform -translate-y-1/2 w-6 h-6 text-gray-500" />
                           </div>
                           
                           <div className="relative">
@@ -761,9 +770,9 @@ export default function App() {
                             />
                             <Button 
                               onClick={() => document.getElementById('quick-upload').click()}
-                              className="w-full h-12 bg-gradient-to-r from-purple-500/20 to-pink-500/20 hover:from-purple-500/30 hover:to-pink-500/30 text-purple-400 border border-purple-500/30"
+                              className="w-full h-16 text-lg bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-red-500/20 hover:from-amber-500/30 hover:via-orange-500/30 hover:to-red-500/30 text-amber-300 border-2 border-amber-500/30 rounded-2xl backdrop-blur-sm"
                             >
-                              <Upload className="w-5 h-5 mr-2" />
+                              <Upload className="w-6 h-6 mr-3" />
                               Upload File
                             </Button>
                           </div>
@@ -777,40 +786,60 @@ export default function App() {
           </div>
         )}
 
-        {/* Footer */}
-        <footer className="mt-20 border-t border-gray-800 pt-12 pb-8">
-          <div className="text-center space-y-6">
-            <div className="flex items-center justify-center gap-3">
-              <div className="p-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-xl">
-                <Shield className="w-6 h-6 text-purple-400" />
+        {/* Enhanced Footer */}
+        <footer className="mt-24 border-t-2 border-gray-800/50 pt-16 pb-12">
+          <div className="text-center space-y-8">
+            <div className="flex items-center justify-center gap-4">
+              <div className="p-4 bg-gradient-to-br from-emerald-500/20 to-teal-600/20 rounded-3xl border border-emerald-400/30 backdrop-blur-sm">
+                <Shield className="w-8 h-8 text-emerald-400" />
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="text-4xl font-black bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 bg-clip-text text-transparent">
                 CryptLink
               </span>
             </div>
             
-            <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-gray-400">
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-green-400" />
-                <span>AES-256 Encryption</span>
+            <div className="flex flex-wrap items-center justify-center gap-8">
+              <div className="flex items-center gap-3 px-6 py-3 bg-black/40 rounded-full border border-emerald-500/30 backdrop-blur-sm">
+                <Shield className="w-6 h-6 text-emerald-400" />
+                <span className="text-emerald-200 font-semibold text-lg">AES-256 Encryption</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-yellow-400" />
-                <span>PBKDF2 Key Derivation</span>
+              <div className="flex items-center gap-3 px-6 py-3 bg-black/40 rounded-full border border-amber-500/30 backdrop-blur-sm">
+                <Zap className="w-6 h-6 text-amber-400" />
+                <span className="text-amber-200 font-semibold text-lg">PBKDF2 Key Derivation</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-blue-400" />
-                <span>Zero-Knowledge Architecture</span>
+              <div className="flex items-center gap-3 px-6 py-3 bg-black/40 rounded-full border border-teal-500/30 backdrop-blur-sm">
+                <Globe className="w-6 h-6 text-teal-400" />
+                <span className="text-teal-200 font-semibold text-lg">Zero-Knowledge Architecture</span>
               </div>
             </div>
             
-            <div className="text-sm text-gray-500 space-y-2">
-              <p>All encryption happens in your browser. We never see your data.</p>
-              <p className="text-xs">Powered by Web Crypto API • Built with Next.js</p>
+            <div className="text-lg text-gray-300 space-y-3 max-w-3xl mx-auto">
+              <p className="font-semibold">All encryption happens in your browser. We never see your data.</p>
+              <p className="text-gray-400">Powered by Web Crypto API • Built with Next.js • Military-Grade Security</p>
             </div>
           </div>
         </footer>
       </div>
+
+      <style jsx global>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 8px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(31, 41, 55, 0.3);
+          border-radius: 4px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(16, 185, 129, 0.5);
+          border-radius: 4px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(16, 185, 129, 0.7);
+        }
+      `}</style>
     </div>
   )
 }
