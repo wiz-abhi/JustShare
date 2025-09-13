@@ -123,7 +123,7 @@ async function createShare(db, data) {
   const { linkId, salt, hasPassword, expiresAt, customSlug } = data;
   
   // Ensure salt is properly formatted as array
-  const saltArray = Array.isArray(salt) ? salt : Array.from(salt || []);
+  const saltArray = Array.isArray(salt) ? salt : (salt ? Array.from(salt) : []);
   
   const shareData = {
     linkId,
