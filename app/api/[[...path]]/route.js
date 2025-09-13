@@ -122,9 +122,12 @@ export async function DELETE(request, { params }) {
 async function createShare(db, data) {
   const { linkId, salt, hasPassword, expiresAt, customSlug } = data;
   
+  // Ensure salt is properly formatted as array
+  const saltArray = Array.isArray(salt) ? salt : Array.from(salt || []);
+  
   const shareData = {
     linkId,
-    salt: Array.from(salt), // Convert Uint8Array to regular array for storage
+    salt: saltArray,
     hasPassword,
     expiresAt: new Date(expiresAt),
     customSlug,
@@ -169,7 +172,7 @@ async function getShare(db, shareId) {
 
   return NextResponse.json({ 
     linkId: share.linkId,
-    salt: new Uint8Array(share.salt),
+    salt: share.salt,
     hasPassword: share.hasPassword,
     expiresAt: share.expiresAt,
     itemCount: share.itemCount
@@ -179,11 +182,14 @@ async function getShare(db, shareId) {
 async function createItem(db, data) {
   const { linkId, itemId, encryptedData, iv, type, filename, size } = data;
   
+  // Ensure IV is properly formatted as array
+  const ivArray = Array.isArray(iv) ? iv : Array.from(iv || []);
+  
   const itemData = {
     itemId,
     linkId,
     encryptedData,
-    iv: Array.from(iv),
+    iv: ivArray,
     type,
     filename,
     size,
@@ -208,7 +214,7 @@ async function getItems(db, linkId) {
   const responseItems = items.map(item => ({
     itemId: item.itemId,
     encryptedData: item.encryptedData,
-    iv: new Uint8Array(item.iv),
+    iv: item.iv,
     type: item.type,
     filename: item.filename,
     size: item.size,
@@ -222,12 +228,15 @@ async function getItems(db, linkId) {
 async function updateItem(db, data) {
   const { itemId, encryptedData, iv } = data;
   
+  // Ensure IV is properly formatted as array
+  const ivArray = Array.isArray(iv) ? iv : Array.from(iv || []);
+  
   await db.collection('items').updateOne(
     { itemId },
     { 
       $set: { 
         encryptedData,
-        iv: Array.from(iv),
+        iv: ivArray,
         updatedAt: new Date()
       }
     }
