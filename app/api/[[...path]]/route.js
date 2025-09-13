@@ -229,7 +229,7 @@ async function updateItem(db, data) {
   const { itemId, encryptedData, iv } = data;
   
   // Ensure IV is properly formatted as array
-  const ivArray = Array.isArray(iv) ? iv : Array.from(iv || []);
+  const ivArray = Array.isArray(iv) ? iv : (iv ? Array.from(iv) : []);
   
   await db.collection('items').updateOne(
     { itemId },
